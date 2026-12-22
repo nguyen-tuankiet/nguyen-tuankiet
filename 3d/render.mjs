@@ -5,7 +5,7 @@ import { spawn, spawnSync } from "node:child_process"; import { fileURLToPath } 
 import { BAGS, OWN_ICONS } from "./data.mjs";
 const dir = path.dirname(fileURLToPath(import.meta.url)), args = process.argv.slice(2);
 const preview = +(args.find((a) => a.startsWith("--preview="))?.split("=")[1] ?? 0);
-const ALL = ["hero", "pass", "board", "bags1", "bags2", "windows", "sign-email", "sign-linkedin", "sign-repos"];
+const ALL = ["hero", "pass", "board", "xray", "city", "bags1", "bags2", "windows", "sign-email", "sign-linkedin", "sign-repos"];
 const scenes = args.filter((a) => !a.startsWith("--")); if (!scenes.length) scenes.push(...ALL);
 const out = path.join(dir, "frames"); fs.mkdirSync(out, { recursive: true });
 const icons = Object.fromEntries(await Promise.all([...new Set(BAGS.flat().flatMap((b) => b.items.map((i) => i[0])))].map(async (s) => {

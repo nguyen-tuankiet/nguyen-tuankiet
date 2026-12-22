@@ -19,6 +19,18 @@ Hi, I'm Kiet, a software engineer from Vietnam. I work across the whole route: A
   <img width="100%" src="./assets/bags2.webp" alt="DevOps: Docker, GitHub Actions, Git, Vercel, Render, Maven. Frontend: React, TypeScript, JavaScript, Tailwind, Ant Design, Vite, HTML, CSS." />
 </p>
 
+### Security check
+
+<p align="center">
+  <img width="100%" src="./assets/xray.webp" alt="An airport X-ray scanner looks inside three suitcases: a laptop and coffee, a debugging duck, and a bug that gets fixed" />
+</p>
+
+### My year from above
+
+<p align="center">
+  <img width="100%" src="./assets/city.webp" alt="A 3D city where every building is one day of my GitHub contributions, with a plane flying over it" />
+</p>
+
 ### Find my gate
 
 <p align="center">

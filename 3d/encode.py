@@ -7,7 +7,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 frames_dir, assets = os.path.join(here, "frames"), os.path.join(here, "..", "assets")
 
 # Busy, full-frame motion hides compression, so those clips use a lower quality.
-QUALITY = {"bags1": 52, "bags2": 52, "hero": 84, "pass": 60}
+QUALITY = {"bags1": 52, "bags2": 52, "hero": 84, "pass": 60, "city": 66, "xray": 66}
 
 def load(scene):
     durations = json.load(open(os.path.join(frames_dir, scene + ".json")))
