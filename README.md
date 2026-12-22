@@ -28,7 +28,7 @@ Hi, I'm Kiet, a software engineer from Vietnam. I work across the whole route: A
 ### My year from above
 
 <p align="center">
-  <img width="100%" src="./assets/city.webp" alt="A 3D city where every building is one day of my GitHub contributions, with a plane flying over it" />
+  <img width="100%" src="https://raw.githubusercontent.com/nguyen-tuankiet/nguyen-tuankiet/output/city.webp" alt="A 3D city where every building is one day of my GitHub contributions, with a plane flying over it" />
 </p>
 
 ### Find my gate

@@ -1,0 +1,52 @@
+name: Update contribution city
+
+on:
+  schedule:
+    - cron: "17 18 * * *" # 01:17 every day in Vietnam
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["3d/**", ".github/workflows/contribution-city.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contribution-city
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow==12.0.0
+      - run: npm ci --ignore-scripts
+        working-directory: 3d
+      - name: Read the contribution calendar
+        run: node contributions.mjs
+        working-directory: 3d
+      - name: Render the city
+        run: node render.mjs city
+        working-directory: 3d
+        env:
+          SOFTWARE_GL: "1"
+      # The output branch always holds a single commit, so the repository does not grow every day.
+      - name: Publish to the output branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir "$RUNNER_TEMP/out" && cp assets/city.webp "$RUNNER_TEMP/out/" && cd "$RUNNER_TEMP/out"
+          git init -q -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add city.webp
+          git commit -q -m "Update contribution city"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
