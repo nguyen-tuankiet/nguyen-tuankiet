@@ -1,0 +1,7 @@
+{
+  "name": "profile-3d",
+  "private": true,
+  "type": "module",
+  "scripts": { "render": "node render.mjs" },
+  "dependencies": { "three": "^0.170.0" }
+}
