@@ -193,7 +193,7 @@ S.windows = () => {
   mesh(new THREE.ExtrudeGeometry(wall, { depth: 0.3, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.05, bevelSegments: 5, curveSegments: 40 }), mat("#EFE8D9", 0.65), 0, 0, -0.35, scene);
   xs.forEach((x) => { const fr = pill(THREE.Shape, x, 1.42, 2.12); fr.holes.push(pill(THREE.Path, x, 1.1, 1.8)); mesh(new THREE.ExtrudeGeometry(fr, { depth: 0.07, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.04, bevelSegments: 5, curveSegments: 40 }), mat("#FFFDF7", 0.4), 0, 0, 0.03, scene); });
   const ink = mat(INK, 0.9), l1 = letters("Thanks for", 0.33, 0.1, ink), l2 = letters("flying with me", 0.33, 0.1, ink); l1.position.set(-4.35, 0.2, 0); l2.position.set(-4.35, -0.38, 0); scene.add(l1, l2);
-  const movers = [];
+  const movers = [], p = plane3d(); p.scale.setScalar(0.2); scene.add(p); // one plane crosses all three windows; the wall hides it in between
   [["#F2805F", "#FFDCA6"], ["#2F8EDB", "#C5E9FB"], ["#0C1434", "#46508F"]].forEach(([a, b], i) => {
     const x = xs[i], clip = [new THREE.Plane(new THREE.Vector3(1, 0, 0), -(x - 0.83)), new THREE.Plane(new THREE.Vector3(-1, 0, 0), x + 0.83)];
     const sky = mesh(new THREE.PlaneGeometry(1.7, 3), new THREE.MeshBasicMaterial({ toneMapped: false, map: canvasTex(170, 300, (g) => { const s = g.createLinearGradient(0, 40, 0, 260); s.addColorStop(0, a); s.addColorStop(1, b); g.fillStyle = s; g.fillRect(0, 0, 170, 300); if (i === 2) for (let k = 0; k < 40; k++) { g.fillStyle = "#fff"; g.globalAlpha = 0.4 + rnd() * 0.6; g.fillRect(rnd() * 170, 40 + rnd() * 150, 1.3, 1.3); } }) }), x, 0, -1.6, scene); sky.receiveShadow = false;
@@ -201,9 +201,8 @@ S.windows = () => {
     if (i === 2) { mesh(new THREE.SphereGeometry(0.18, 32, 20), mat("#FFF3D0", 0.9, { emissive: "#FFE9B0", emissiveIntensity: 0.55 }), x + 0.16, 0.42, -1.2, scene); }
     const cm = () => { const m = mat(["#FFE3D3", "#ffffff", "#6C76B5"][i], 1, { clippingPlanes: clip, emissive: ["#F2A184", "#9CC8E8", "#2A3370"][i], emissiveIntensity: 0.35 }); return m; };
     for (const [y, z, s, f] of [[-0.62, -0.95, 0.34, 0], [0.1, -1.15, 0.2, 0.45], [-0.35, -1.05, 0.24, 0.72]]) movers.push({ o: cloud(scene, s, cm()), x, y, z, f, dir: -1 });
-    if (i === 1) { const p = plane3d(); p.scale.setScalar(0.2); p.traverse((o) => { if (o.isMesh) { o.material = o.material.clone(); o.material.clippingPlanes = clip; } }); scene.add(p); p.rotation.set(0.35, -0.25, 0.12); movers.push({ o: p, x, y: 0.34, z: -0.8, f: 0.3, dir: 1 }); }
   });
-  return { w, h, scene, camera, frames: even(T, 15), radius: 26, clip: true, update(t) { const u = t / T; for (const m of movers) { const v = (u + m.f) % 1; m.o.position.set(m.x + m.dir * (v * 2.8 - 1.4), m.y + (m.dir > 0 ? v * 0.25 : 0), m.z); } camera.position.x = Math.sin(u * TAU) * 1.1; camera.position.y = Math.cos(u * TAU) * 0.3; camera.lookAt(0, 0, 0); } };
+  return { w, h, scene, camera, frames: even(T, 15), radius: 26, clip: true, update(t) { const u = t / T; p.position.set(-0.75 + 5.6 * u, -0.02 + 0.42 * u + Math.sin(u * TAU * 2) * 0.03, -0.8); p.rotation.set(0.35, -0.2, 0.1 + Math.cos(u * TAU * 2) * 0.04); for (const m of movers) { const v = (u + m.f) % 1; m.o.position.set(m.x + m.dir * (v * 2.8 - 1.4), m.y + (m.dir > 0 ? v * 0.25 : 0), m.z); } camera.position.x = Math.sin(u * TAU) * 1.1; camera.position.y = Math.cos(u * TAU) * 0.3; camera.lookAt(0, 0, 0); } };
 };
 const sign = (name, sub) => () => {
   const w = 420, h = 140, T = 3, scene = new THREE.Scene(), camera = cam(20, w, h, [0, 0, 4.75], [0, 0, 0]); lights(scene, { sun: 2.4, at: [-3, 5, 8], size: 4, hemi: 0.9 }); const g = new THREE.Group(); scene.add(g);
